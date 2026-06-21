@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnóstico TV</title>
+    <style>
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: monospace;
+            font-size: 28px;
+            padding: 40px;
+            line-height: 1.6;
+        }
+        .ok { color: #4ade80; }
+        .bad { color: #f87171; }
+        .label { color: #94a3b8; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <div id="out">Probando...</div>
+    <script>
+        function test() {
+            const out = document.getElementById('out');
+            const canvas = document.createElement('canvas');
+            let gl2 = null, gl1 = null;
+            try { gl2 = canvas.getContext('webgl2'); } catch (e) {}
+            try { gl1 = canvas.getContext('webgl') || canvas.getContext('experimental-webgl'); } catch (e) {}
+
+            let importmapOk = 'desconocido';
+            try {
+                importmapOk = (window.HTMLScriptElement && HTMLScriptElement.supports)
+                    ? (HTMLScriptElement.supports('importmap') ? 'SI' : 'NO')
+                    : 'NO (API no existe)';
+            } catch (e) { importmapOk = 'error'; }
+
+            const lines = [
+                '<span class="label">WebGL2:</span> <span class="' + (gl2 ? 'ok' : 'bad') + '">' + (gl2 ? 'SI ✓' : 'NO ✗') + '</span>',
+                '<span class="label">WebGL1:</span> <span class="' + (gl1 ? 'ok' : 'bad') + '">' + (gl1 ? 'SI ✓' : 'NO ✗') + '</span>',
+                '<span class="label">Import Maps:</span> ' + importmapOk,
+                '<br><span class="label">User Agent:</span><br>' + navigator.userAgent
+            ];
+            out.innerHTML = lines.join('<br><br>');
+        }
+        test();
+    </script>
+</body>
+</html>
